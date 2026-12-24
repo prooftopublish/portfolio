@@ -2,7 +2,7 @@
 
 **Custom websites, practical web applications, and business workflow automation.**
 
-We build around the way a business operates: ordering, quotes, scheduling, customer intake, and operational visibility. [Visit our website](https://prooftopublish.com/) or explore the documented examples below.
+We build around the way a business operates: ordering, quotes, scheduling, customer intake, and operational visibility. Explore the documented examples below.
 
 ## Project portfolio
 
@@ -89,4 +89,4 @@ node --test quote-calculator.test.mjs
 
 Public examples are labeled honestly. Private client code, operational data, credentials, security configuration, and internal systems are not published. Screenshots use public, fictional or isolated synthetic examples; a screenshot is visual evidence, not an exhaustive functional or security audit.
 
-**Let's discuss your workflow:** [Proof to Publish](https://prooftopublish.com/) · [Matt Pettijohn](https://github.com/cairnmissiongroup)
+**Let's discuss your workflow:** [Matt Pettijohn](https://github.com/cairnmissiongroup)
