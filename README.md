@@ -1,58 +1,58 @@
 # Proof to Publish | Selected projects
 
-Practical web applications, business automation, and responsive websites. The work below distinguishes fictional demonstrations, internal prototypes and private client work. No private customer data or production credentials are published.
+**Custom websites, practical web applications, and business workflow automation.**
 
-## El Comal Rojo
-**Fictional food-truck demonstration** · [Live demo](https://el-comal-rojo.pages.dev/) · [Technical case study](https://github.com/prooftopublish/el-comal-rojo)
+We build around the way a business operates: ordering, quotes, scheduling, customer intake, and operational visibility. Explore a working example, review our technical evidence, or [visit our website](https://prooftopublish.com).
 
-A mobile-first menu, pickup ordering, USD/MXN currency display, and order receipts. The demonstration uses Cloudflare Pages, Workers and KV for the order workflow. The payment screen is a preview only; no real payments or sales are claimed.
+## Project portfolio
 
-## Quote calculator
-**Standalone technical example** · [Source and tests](#technical-example)
+| Project | Business workflow | Evidence | Status |
+|---|---|---|---|
+| **El Comal Rojo** | Menu, mobile pickup ordering, USD/MXN display, order receipts | [Live demo](https://el-comal-rojo.pages.dev/) · [Case study](https://github.com/prooftopublish/el-comal-rojo) | Fictional food-truck demo |
+| **Quote calculator** | Quantity-based pricing and fixed fees | [Runnable source & tests](quote-calculator.test.mjs) · [How to run](#technical-example) | Standalone demo |
+| **Procurement workspace** | Opportunity discovery, readiness, compliance and CRM | [Case summary](#procurement-workspace) | Private internal application |
+| **Service-business website** | Responsive site, customer/business intake, contact paths | [Case summary](#service-business-website) | Anonymized client project |
+| **Community scheduling** | Administrative planning, facilitator agenda and public program | [Case summary](#community-scheduling) | Anonymized internal prototype |
 
-A quote builder turns an agreed pricing schedule into a consistent cost estimate. The portfolio example below illustrates quantity tiers and a fixed service fee using integer cents. It is newly written demonstration code, not recovered production source.
+## Featured: El Comal Rojo
 
-## Procurement workflow
-**Private internal application**
+A mobile-first, fictional food-truck ordering experience with Cloudflare Pages, Workers and KV. Visitors can browse the menu, schedule pickup, view USD/MXN pricing, and see order receipts. The payment screen is a preview only; no real payments or sales are claimed.
 
-A TypeScript application brings opportunity discovery, readiness analysis, compliance tracking, CRM and pursuit decisions into one workspace. Its private repository is verified. The public case study does not expose actual bids, proprietary business rules, credentials or customer records.
-
-## Service-business website
-**Anonymized client project**
-
-A local service website was migrated to Cloudflare Pages. The project focused on responsive navigation, clear contact paths, customer and business intake and search visibility groundwork. The deployed Pages project and custom domain were verified in the hosting account. No claimed conversion lift or client data is published.
-
-## Community scheduling
-**Anonymized internal prototype**
-
-A meeting-planning application separates administrative edits from the facilitator's agenda and a public program. It demonstrates structured scheduling, status tracking and print-friendly views. The deployed Pages project was verified; access controls, source and participant information remain private. This is not a claim of a paid engagement or completed security audit.
+[Explore the live demo](https://el-comal-rojo.pages.dev/) · [Read the technical case study](https://github.com/prooftopublish/el-comal-rojo)
 
 ## Technical example
 
-Below is a standalone pricing function with fictional rates. It uses integer cents and rejects malformed input. A real commercial implementation requires agreed rates, taxes, currency and rounding rules.
+The [quote calculator and regression tests](quote-calculator.test.mjs) demonstrate quantity tiers, fixed fees, integer-cent arithmetic, input validation, and overflow handling with fictional prices. No dependencies, credentials, or external services are required.
 
-```js
-export function quote({ quantity, tiers, fixedFeeCents = 0 }) {
-  const integer = value => Number.isSafeInteger(value) && value >= 0;
-  if (!Number.isSafeInteger(quantity) || quantity < 1 || !integer(fixedFeeCents) || !Array.isArray(tiers) || !tiers.length)
-    throw new RangeError('Invalid quote inputs');
-  const sorted = [...tiers].sort((a, b) => a.minQuantity - b.minQuantity);
-  if (sorted[0].minQuantity !== 1 || sorted.some((tier, i) =>
-    !Number.isSafeInteger(tier.minQuantity) || tier.minQuantity < 1 ||
-    !integer(tier.unitCents) || (i > 0 && sorted[i - 1].minQuantity === tier.minQuantity)))
-    throw new RangeError('Invalid pricing tiers');
-  const tier = sorted.filter(t => t.minQuantity <= quantity).at(-1);
-  const subtotalCents = quantity * tier.unitCents;
-  const totalCents = subtotalCents + fixedFeeCents;
-  if (!Number.isSafeInteger(totalCents)) throw new RangeError('Quote exceeds safe integer range');
-  return { quantity, unitCents: tier.unitCents, subtotalCents, fixedFeeCents, totalCents };
-}
+Run from the repository root with Node.js:
+
+```sh
+node --test quote-calculator.test.mjs
 ```
 
-Six local Node.js tests passed: tier boundary, fixed fee, order-independent tiers, malformed inputs, duplicate or missing schedules, and safe integer overflow. No production code is represented by this example.
+**Verification:** 10 tests passed locally on Node.js 24. They cover base pricing, tier boundaries, fixed fees, input order and mutation, invalid quantities and fees, missing or duplicate tiers, malformed tiers, and overflow. Real pricing systems require agreed tax, currency, and rounding rules. This is not recovered production source.
 
-## Engineering approach
+## Additional case summaries
 
-Scope → version-controlled implementation → working preview → acceptance testing → documented handoff. Public repositories contain selected demonstrations only; the source of private client and operational systems remains private.
+### Procurement workspace
 
-[Proof to Publish](https://prooftopublish.com) · [Matt Pettijohn](https://github.com/cairnmissiongroup)
+A private TypeScript application brings opportunity discovery, readiness analysis, compliance tracking, CRM and pursuit decisions into one workspace. The repository is verified; actual bids, business rules, credentials, and records remain private.
+
+### Service-business website
+
+A local service site was migrated to Cloudflare Pages, with responsive navigation, clear contact paths, customer and business intake, and search visibility groundwork. The deployed Pages project and custom domain were verified. No conversion lift or client data is claimed.
+
+### Community scheduling
+
+An internal meeting-planning prototype separates administrative edits, the facilitator's agenda, and a public program. It demonstrates structured scheduling, status tracking, and print-friendly views. Hosting was verified; source, access controls and participant information remain private. This is not a claim of a paid engagement or completed security audit.
+
+## Engineering and delivery
+
+1. Define the workflow, requirements and acceptance criteria.
+2. Implement in version control with clear documentation and tests.
+3. Review an isolated preview before any approved production release.
+4. Validate the agreed workflow and deliver a documented handoff.
+
+Public examples are labeled honestly. Private client code, operational data, credentials, security configuration, and internal systems are not published.
+
+**Let's discuss your workflow:** [Proof to Publish](https://prooftopublish.com) · [Matt Pettijohn](https://github.com/cairnmissiongroup)
